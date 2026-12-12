@@ -1,1 +1,284 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Nova Proxy</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #09090f;
+      color: #ffffff;
+      font-family: Inter, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav {
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      border-bottom: 1px solid #20202b;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: #8b5cf6;
+    }
+
+    .status {
+      color: #a1a1aa;
+      font-size: 12px;
+    }
+
+    .status::before {
+      content: "";
+      display: inline-block;
+      height: 7px;
+      width: 7px;
+      background: #22c55e;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .tag {
+      color: #a78bfa;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(40px, 7vw, 72px);
+      font-weight: 800;
+      letter-spacing: -3px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    h1 span {
+      color: #8b5cf6;
+    }
+
+    .description {
+      max-width: 500px;
+      color: #9999a8;
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .search-container {
+      width: 100%;
+      max-width: 680px;
+      padding: 7px;
+      display: flex;
+      gap: 8px;
+      background: #15151f;
+      border: 1px solid #30303e;
+      border-radius: 15px;
+      transition: border-color .2s;
+    }
+
+    .search-container:focus-within {
+      border-color: #8b5cf6;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: white;
+      font-size: 15px;
+      padding: 15px;
+    }
+
+    input::placeholder {
+      color: #666675;
+    }
+
+    button {
+      background: #8b5cf6;
+      color: white;
+      border: none;
+      padding: 0 26px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    button:hover {
+      background: #7c3aed;
+      transform: translateY(-1px);
+    }
+
+    .hint {
+      color: #626271;
+      font-size: 12px;
+      margin-top: 18px;
+    }
+
+    .features {
+      display: flex;
+      gap: 35px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 65px;
+    }
+
+    .feature {
+      color: #a1a1aa;
+      font-size: 13px;
+    }
+
+    .feature span {
+      color: #8b5cf6;
+      margin-right: 7px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid #20202b;
+      color: #555563;
+      font-size: 12px;
+    }
+
+    @media (max-width: 550px) {
+      nav {
+        padding: 0 20px;
+      }
+
+      .search-container {
+        flex-direction: column;
+      }
+
+      input {
+        padding: 15px 12px;
+      }
+
+      button {
+        padding: 15px;
+      }
+
+      .features {
+        gap: 18px;
+        margin-top: 45px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">NOVA<span>.</span></div>
+    <div class="status">Ready</div>
+  </nav>
+
+  <main>
+
+    <div class="tag">Your web gateway</div>
+
+    <h1>Explore the <span>web.</span></h1>
+
+    <p class="description">
+      Enter a website address to browse through your
+      configured web gateway.
+    </p>
+
+    <form class="search-container" id="searchForm">
+      <input
+        type="text"
+        id="urlInput"
+        placeholder="Enter a website URL..."
+        autocomplete="url"
+        spellcheck="false"
+        required
+      >
+
+      <button type="submit">Browse →</button>
+    </form>
+
+    <p class="hint">
+      Enter a complete website address, including its domain.
+    </p>
+
+    <div class="features">
+      <div class="feature"><span>✦</span>Dark interface</div>
+      <div class="feature"><span>✦</span>Responsive design</div>
+      <div class="feature"><span>✦</span>Server-side fetching</div>
+    </div>
+
+  </main>
+
+  <footer>
+    NOVA PROXY · Node.js Web Gateway
+  </footer>
+
+  <script>
+    const form = document.getElementById("searchForm");
+    const input = document.getElementById("urlInput");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      let value = input.value.trim();
+
+      if (!value) return;
+
+      if (!/^https?:\/\//i.test(value)) {
+        value = "https://" + value;
+      }
+
+      try {
+        const url = new URL(value);
+
+        if (!["http:", "https:"].includes(url.protocol)) {
+          throw new Error("Invalid protocol");
+        }
+
+        window.location.href =
+          "/browse?url=" + encodeURIComponent(url.href);
+
+      } catch {
+        input.setCustomValidity("Please enter a valid website URL.");
+        input.reportValidity();
+        input.setCustomValidity("");
+      }
+    });
+  </script>
+
+</body>
+</html>
