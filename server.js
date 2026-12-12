@@ -203,6 +203,9 @@ function rewriteCSS(css, baseURL) {
 
 function rewriteHTML(html, baseURL) {
   const $ = cheerio.load(html);
+    // Keep the browser tab branded as NOVA Proxy
+  $("title").remove();
+  $("head").prepend("<title>NOVA Proxy</title>");
 
   // Remove base elements so they cannot override rewritten URLs.
   $("base").remove();
